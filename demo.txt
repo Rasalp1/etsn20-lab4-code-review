@@ -1,0 +1,5 @@
+Programtestning hjälper oss att hitta buggar innan koden släpps.
+En bra testsvit gör det lättare att ändra i koden utan att något går sönder.
+Kodgranskning är ett viktigt komplement till automatiska tester.
+Denna rad innehåller inte ordet "t e s t".
+Testning handlar både om att verifiera krav och om att förbättra kvaliteten.
