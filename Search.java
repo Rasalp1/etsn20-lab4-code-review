@@ -4,17 +4,17 @@ import java.util.Scanner;
 
 public class Search {
     public static void main(String[] args) {
-        if (args.length < 3 || !args[0].equals("search")) {
-            System.out.println("Usage: search [-i] <pattern> <file>");
+        boolean ignoreCase = args.length > 0 && args[0].equals("-i");
+        int patternIndex = ignoreCase ? 1 : 0;
+        if (args.length < patternIndex + 2) {
+            System.out.println("Usage: java Search [-i] <pattern> <file>");
             return;
         }
 
-        boolean ignoreCase = args[1].equals("-i");
-        String pattern = ignoreCase ? args[2] : args[1];
-        String fileName = ignoreCase ? args[3] : args[2];
+        String pattern = args[patternIndex];
+        String fileName = args[patternIndex + 1];
 
-        try {
-            Scanner fileScanner = new Scanner(new File(fileName));
+        try (Scanner fileScanner = new Scanner(new File(fileName))) {
             while (fileScanner.hasNextLine()) {
                 String line = fileScanner.nextLine();
                 if (ignoreCase) {
@@ -25,7 +25,6 @@ public class Search {
                     System.out.println(line);
                 }
             }
-            fileScanner.close();
         } catch (FileNotFoundException e) {
             System.out.println("File not found: " + fileName);
         }
